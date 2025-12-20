@@ -8,12 +8,12 @@ import java.sql.SQLException;
 public class DBConnexion {
 
     public Connection getConnection() {
-        String URL = "jdbc:postgres://localhost:5432/mini_football_db";
+        String JDBC_URL = "jdbc:postgres://localhost:5432/mini_football_db";
         String username = "mini_football_db_manager";
         String password = "123456";
 
         try {
-            return DriverManager.getConnection(URL, username, password);
+            return DriverManager.getConnection(JDBC_URL, username, password);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -29,5 +29,13 @@ public class DBConnexion {
         }
     }
 
-
+    public void close(Connection connection) {
+        if (connection != null) {
+            try {
+                connection.close();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
 }

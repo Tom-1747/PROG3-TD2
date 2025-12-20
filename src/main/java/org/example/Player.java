@@ -7,8 +7,8 @@ enum PlayerPositionEnum {
 }
 
 public class Player {
-    private final int id;
-    private final String name;
+    private int id;
+    private String name;
     private int age;
     private PlayerPositionEnum position;
     private Team team;
@@ -21,8 +21,21 @@ public class Player {
         this.team = team;
     }
 
+    public Player() {
+        
+    }
+
+    public static void setId(int id) {
+    }
+
+    public static void setName(String name) {
+    }
+
+    public static void setAge(int age) {
+    }
+
     public String getTeamName() {
-        throw new RuntimeException("not implemented");
+        return team == null ? null : team.getName();
     }
 
     public int getId() {
@@ -37,17 +50,20 @@ public class Player {
         return age;
     }
 
-    public void setAge(int age) {
-        this.age = age;
+    public static void setPosition(PlayerPositionEnum position) {
     }
+
+//    public void setAge(int age) {
+//        this.age = age;
+//    }
 
     public PlayerPositionEnum getPosition() {
         return position;
     }
 
-    public void setPosition(PlayerPositionEnum position) {
-        this.position = position;
-    }
+//    public void setPosition(PlayerPositionEnum position) {
+//        this.position = position;
+//    }
 
     public Team getTeam() {
         return team;
@@ -68,4 +84,16 @@ public class Player {
     public int hashCode() {
         return Objects.hash(id, name, age, position, team);
     }
+
+    @Override
+    public String toString() {
+        return "Player{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", age=" + age +
+                ", position=" + position +
+                ", team=" + team +
+                '}';
+    }
+
 }
