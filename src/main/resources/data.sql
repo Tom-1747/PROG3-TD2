@@ -8,7 +8,7 @@ VALUES
 
 
 INSERT INTO player(id, name, age, position, id_team)
-VALUES
+VALUES-
     (1,'Thibault Courtois', 32, 'GK', 1),
     (2,'Dani Carvajal', 33, 'DEF', 1),
     (3,'Jude Bellingham', 21, 'MIDF', 1),
