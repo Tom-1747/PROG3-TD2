@@ -181,7 +181,7 @@ public class DataRetriever {
     ) {
 
         if (page < 1 || size < 1) {
-            throw new IllegalArgumentException("Page et size doivent être >= 1");
+            throw new IllegalArgumentException("Page and size must be >= 1");
         }
 
         List<Player> players = new ArrayList<>();
