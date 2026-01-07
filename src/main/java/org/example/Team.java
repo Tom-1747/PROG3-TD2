@@ -87,4 +87,21 @@ public class Team {
                 ", players=" + players +
                 '}';
     }
+
+    public Integer getPlayersGoals() {
+        if (players == null || players.isEmpty()) {
+            return 0;
+        }
+
+        int totalGoals = 0;
+        for (Player player : players) {
+            if (player.getGoalNb() == null) {
+                throw new RuntimeException("Impossible de calculer le nombre total de buts : le joueur "
+                        + player.getName() + " a un nombre de buts inconnu.");
+            }
+            totalGoals += player.getGoalNb();
+        }
+
+        return totalGoals;
+    }
 }

@@ -9,7 +9,6 @@ import java.sql.SQLException;
 public class DBConnexion {
 
     private static final Dotenv dotenv = Dotenv.load();
-
     private static final String JDBC_URL = dotenv.get("DB_URL");
     private static final String USERNAME = dotenv.get("DB_USER");
     private static final String PASSWORD = dotenv.get("DB_PASSWORD");

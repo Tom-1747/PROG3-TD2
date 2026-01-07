@@ -7,63 +7,61 @@ enum PlayerPositionEnum {
 }
 
 public class Player {
+
     private int id;
     private String name;
     private int age;
     private PlayerPositionEnum position;
     private Team team;
+    private Integer goalNb;
 
-    public Player(int id, String name, int age, PlayerPositionEnum position, Team team) {
+    public Player(int id, String name, int age, PlayerPositionEnum position, Team team, Integer goalNb) {
         this.id = id;
         this.name = name;
         this.age = age;
         this.position = position;
         this.team = team;
+        this.goalNb = goalNb;
+    }
+
+    public Player(int i, String judeBellingham, int i1, PlayerPositionEnum playerPositionEnum, Object o) {
     }
 
     public Player() {
-        
-    }
 
-    public static void setId(int id) {
-    }
-
-    public static void setName(String name) {
-    }
-
-    public static void setAge(int age) {
-    }
-
-    public String getTeamName() {
-        return team == null ? null : team.getName();
     }
 
     public int getId() {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public int getAge() {
         return age;
     }
 
-    public static void setPosition(PlayerPositionEnum position) {
+    public void setAge(int age) {
+        this.age = age;
     }
-
-//    public void setAge(int age) {
-//        this.age = age;
-//    }
 
     public PlayerPositionEnum getPosition() {
         return position;
     }
 
-//    public void setPosition(PlayerPositionEnum position) {
-//        this.position = position;
-//    }
+    public void setPosition(PlayerPositionEnum position) {
+        this.position = position;
+    }
 
     public Team getTeam() {
         return team;
@@ -73,16 +71,24 @@ public class Player {
         this.team = team;
     }
 
+    public Integer getGoalNb() {
+        return goalNb;
+    }
+
+    public void setGoalNb(Integer goalNb) {
+        this.goalNb = goalNb;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Player player = (Player) o;
-        return id == player.id && age == player.age && Objects.equals(name, player.name) && position == player.position && Objects.equals(team, player.team);
+        return id == player.id && age == player.age && Objects.equals(name, player.name) && position == player.position && Objects.equals(team, player.team) && Objects.equals(goalNb, player.goalNb);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, age, position, team);
+        return Objects.hash(id, name, age, position, team, goalNb);
     }
 
     @Override
@@ -93,7 +99,7 @@ public class Player {
                 ", age=" + age +
                 ", position=" + position +
                 ", team=" + team +
+                ", goalNb=" + goalNb +
                 '}';
     }
-
 }

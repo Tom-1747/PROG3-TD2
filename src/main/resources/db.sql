@@ -4,7 +4,7 @@ CREATE USER mini_football_db_manager WITH PASSWORD '123456';
 
 GRANT CONNECT ON DATABASE mini_football_db TO mini_football_db_manager;
 
-\c mini_football_db;
+\c mini_football_db
 
 GRANT USAGE ON SCHEMA public TO mini_football_db_manager;
 
@@ -16,5 +16,5 @@ GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO mini_football_db_manag
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT ALL ON TABLES TO mini_football_db_manager;
 
-ALTER DEFAULT PRIVIIGES IN SCHEMA public
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT ALL ON SEQUENCES TO mini_football_db_manager;
